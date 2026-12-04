@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite this project and the official records identified in the source register.
+title: tax-bill-clock
+type: software
+abstract: >-
+  Checks the public dates behind Cook County's property tax bills line by line
+  and measures each stretch from assessment notice to the second-installment
+  mailing in calendar days, with a source and a basis for every date.
+version: 0.1.0
+date-released: "2026-12-04"
+license: Apache-2.0
+authors:
+  - given-names: Philipp
+    family-names: Gandolfi
+    orcid: https://orcid.org/0009-0001-6326-384X
+repository-code: https://github.com/philipp-gandolfi/tax-bill-clock
+url: https://philipp-gandolfi.github.io/tax-bill-clock/
+keywords:
+  - property tax
+  - Cook County
+  - Chicago
+  - open data
+  - data quality
+  - data contract

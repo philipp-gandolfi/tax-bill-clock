@@ -1,0 +1,108 @@
+name: tax-bill-clock
+version: 0.1.0
+scope: Cook County, Illinois
+years: [2018, 2026]
+year_definition: >
+  Assessment year is the calendar cycle that supplies the assessment for the same-numbered
+  tax year. For example, assessment year 2024 joins tax year 2024. Both installments
+  are generally billed the following calendar year. A source date retains its own year.
+format:
+  encoding: UTF-8
+  delimiter: ","
+  date: YYYY-MM-DD
+  missing: empty string
+  list_separator: ";"
+  schema: tax-bill-clock.schema.json
+  schema_format: Validate CSV cells as strings. Use a JSON Schema format checker for date validity.
+tables:
+  sources.csv:
+    key: [source_id]
+    fields:
+      source_id: Stable uppercase source identifier.
+      publisher: The government office that issued the original material.
+      title: Title or descriptive name of the official document.
+      url: Official HTTPS URL of the original material.
+      archived_url: HTTPS Wayback capture used to verify evidence, if applicable.
+      accessed: Day the official page or archive was checked.
+      page_last_updated: Date printed as Last updated or Rev for the document, when present.
+      notes: >
+        Edition, fields supported and limitations. An optional final line beginning
+        with "Observations: " contains a JSON array of objects with year (integer),
+        township (canonical name or empty for countywide), field, date (ISO string)
+        and basis (scheduled or actual). Use it for corroboration, alternate dates
+        and first_installment_mailed, which has no dedicated countywide column.
+        The containing source supplies the evidence and must be cited on the matching
+        row. Alternate dates appear separately. An actual observation with the same
+        date as a main township field supplies the basis for that individual date.
+  township-calendar.csv:
+    key: [assessment_year, township]
+    fields:
+      assessment_year: Assessor assessment cycle shown in the calendar.
+      triad: Geographic reassessment region, Chicago, North, or South and West.
+      township: Canonical township name. North, South, and West in city tables take Chicago.
+      notice_date: Reassessment Notice Date or Assessment Notices Mailed date.
+      last_file_date: Last File Date or Last Date Appeals Accepted by the Assessor.
+      aroll_certified: Date A-Roll Certified by the Assessor before Board action.
+      aroll_published: Date A-Roll Published in a print newspaper.
+      bor_open: First date of the Board of Review Appeal Dates or filing window.
+      bor_close: Last date of the Board of Review Appeal Dates or filing window.
+      bor_final: >
+        Board of Review Transmittal Date, a documented release after review. A Pass
+        or BOR Final status alone supplies no date. The Board's later CCAO Certification
+        column describes a separate stage and supplies neither bor_final nor aroll_certified.
+      basis: >
+        scheduled for calendar entries if the source gives no independent evidence they
+        occurred, actual when the underlying events are documented. This is the default
+        for the first six date fields. A nonempty bor_final is always actual.
+      revised_fields: >
+        Semicolon-delimited date field names explicitly marked REVISED in the source.
+        Document-level version dates appear in sources.csv.
+      source_ids: Semicolon-delimited keys in sources.csv, with calendar evidence first.
+  countywide.csv:
+    key: [tax_year]
+    fields:
+      tax_year: Levy or tax year of the installment, equal to assessment_year for the join.
+      clerk_rates_released: Actual date the Clerk publicly released the annual rate report.
+      first_installment_due: Scheduled official first-installment due date after any extension.
+      second_installment_mailed: >
+        Actual day the Treasurer mailed printed second-installment bills. An online
+        posting date, a planned deadline or a by-then confirmation alone is insufficient.
+      second_installment_due: >
+        Scheduled official second-installment due date after any extension. An
+        interest-free grace period is distinct from the due date.
+      source_ids: Semicolon-delimited keys in sources.csv.
+measurement:
+  unit: calendar days (end minus start, with zero on the same day)
+  missing: A missing endpoint leaves the stretch unmeasured.
+  invalid: Rows with an error are excluded from measurement.
+  county_tail: Compute the latest bor_final from the 38 township rows, then subtract it from the actual mailing date.
+  stretches:
+    appeal_window: [notice_date, last_file_date]
+    assessor_close: [last_file_date, aroll_certified]
+    publication: [aroll_certified, aroll_published]
+    bor_window: [bor_open, bor_close]
+    bor_decision: [bor_close, bor_final]
+    township_total: [notice_date, bor_final]
+    county_tail: [latest bor_final, second_installment_mailed]
+rules:
+  TB-001:
+    severity: error
+    title: A required value is missing or a value cannot be read
+  TB-002:
+    severity: error
+    title: Dates run backward within a required sequence
+  TB-003:
+    severity: error
+    title: A record key appears more than once
+  TB-004:
+    severity: error
+    title: A source ID is unknown or its source row has an error
+  TB-005:
+    severity: warning
+    title: Board of Review appeals open before Assessor certification
+  TB-006:
+    severity: warning
+    title: A date is marked REVISED or supported only by an archive
+  TB-007:
+    severity: info
+    title: A date falls outside the year before through the year after

@@ -1,0 +1,49 @@
+name: Correct a date
+description: Report a missing or incorrect township or countywide date.
+title: "Date correction: "
+body:
+  - type: input
+    id: record
+    attributes:
+      label: Record
+      description: Give the assessment or tax year and the township, or write Countywide.
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: Milestone
+      description: Give the CSV field name and the currently recorded date, if any.
+    validations:
+      required: true
+  - type: input
+    id: proposed
+    attributes:
+      label: Proposed date
+      description: Use YYYY-MM-DD where possible.
+    validations:
+      required: true
+  - type: dropdown
+    id: basis
+    attributes:
+      label: What the source records
+      options:
+        - Scheduled date
+        - Observed event
+        - Unclear
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Official source
+      description: Link the official page or public archive and give the row or page number.
+    validations:
+      required: true
+  - type: checkboxes
+    id: public-data
+    attributes:
+      label: Public information
+      options:
+        - label: This issue contains no parcel numbers or personal information.
+          required: true

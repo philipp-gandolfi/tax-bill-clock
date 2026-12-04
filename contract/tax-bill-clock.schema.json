@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tax-bill-clock CSV row",
+  "description": "All CSV cells are represented as strings. Validate ISO dates with a format checker.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/township"
+    },
+    {
+      "$ref": "#/$defs/countywide"
+    },
+    {
+      "$ref": "#/$defs/source"
+    }
+  ],
+  "$defs": {
+    "township": {
+      "type": "object",
+      "required": [
+        "assessment_year",
+        "triad",
+        "township",
+        "notice_date",
+        "last_file_date",
+        "aroll_certified",
+        "aroll_published",
+        "bor_open",
+        "bor_close",
+        "bor_final",
+        "basis",
+        "revised_fields",
+        "source_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "assessment_year": {
+          "enum": [
+            "2018",
+            "2019",
+            "2020",
+            "2021",
+            "2022",
+            "2023",
+            "2024",
+            "2025",
+            "2026"
+          ]
+        },
+        "triad": {
+          "enum": [
+            "",
+            "Chicago",
+            "North",
+            "South and West"
+          ]
+        },
+        "township": {
+          "type": "string",
+          "pattern": "^\\S+(?: \\S+)*$"
+        },
+        "notice_date": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "format": "date"
+            }
+          ]
+        },
+        "last_file_date": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "format": "date"
+            }
+          ]
+        },
+        "aroll_certified": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "format": "date"
+            }
+          ]
+        },
+        "aroll_published": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "format": "date"
+            }
+          ]
+        },
+        "bor_open": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "format": "date"
+            }
+          ]
+        },
+        "bor_close": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "format": "date"
+            }
+          ]
+        },
+        "bor_final": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "format": "date"
+            }
+          ]
+        },
+        "basis": {
+          "enum": [
+            "scheduled",
+            "actual"
+          ]
+        },
+        "revised_fields": {
+          "type": "string",
+          "pattern": "^(?:(notice_date|last_file_date|aroll_certified|aroll_published|bor_open|bor_close|bor_final)(?:;(notice_date|last_file_date|aroll_certified|aroll_published|bor_open|bor_close|bor_final))*)?$"
+        },
+        "source_ids": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*(?:;[A-Z0-9]+(?:-[A-Z0-9]+)*)*$"
+        }
+      }
+    },
+    "countywide": {
+      "type": "object",
+      "required": [
+        "tax_year",
+        "clerk_rates_released",
+        "first_installment_due",
+        "second_installment_mailed",
+        "second_installment_due",
+        "source_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tax_year": {
+          "enum": [
+            "2018",
+            "2019",
+            "2020",
+            "2021",
+            "2022",
+            "2023",
+            "2024",
+            "2025",
+            "2026"
+          ]
+        },
+        "clerk_rates_released": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "format": "date"
+            }
+          ]
+        },
+        "first_installment_due": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "format": "date"
+            }
+          ]
+        },
+        "second_installment_mailed": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "format": "date"
+            }
+          ]
+        },
+        "second_installment_due": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "format": "date"
+            }
+          ]
+        },
+        "source_ids": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*(?:;[A-Z0-9]+(?:-[A-Z0-9]+)*)*$"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "publisher",
+        "title",
+        "url",
+        "archived_url",
+        "accessed",
+        "page_last_updated",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://([A-Za-z0-9-]+[.])*(cookcountyassessoril[.]gov|cookcountyassessor[.]com|cookcountyboardofreview[.]com|cookcountyclerkil[.]gov|cookcountytreasurer[.]com|cookcountyil[.]gov)(?:[/?#][^\\s]*)?$"
+        },
+        "archived_url": {
+          "type": "string",
+          "pattern": "^(?:https://web[.]archive[.]org/[^\\s]+)?$"
+        },
+        "accessed": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "format": "date"
+        },
+        "page_last_updated": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "format": "date"
+            }
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
