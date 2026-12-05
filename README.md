@@ -12,6 +12,10 @@ the Treasurer.
 
 ## Try it in five minutes
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/philipp-gandolfi/tax-bill-clock?quickstart=1)
+
+**No install:** open a codespace, wait until the terminal is ready (about two minutes), then run `tax-bill-clock check`. A codespace runs on the free monthly hours of your own GitHub account.
+
 With Python 3.11–3.13, from the repository root:
 
 ```sh
